@@ -37,7 +37,7 @@ const [index, setIndex] = useState(0);
       {/* RIGHT IMAGE PANEL */}
       <div className={styles.right}>
         <Image
-          src="images/one.png" // replace with your image
+          src="/images/one.png" // replace with your image
           alt="Mansion interior"
           fill
           priority
