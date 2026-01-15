@@ -1,48 +1,74 @@
 import Image from "next/image";
-
+import ScrollZoomImage from "./ScrollZoomImage";
+import hero from "../api/data/hero.json";
 export default function HeroBanner() {
   return (
     <section className="hero-banner">
+
+      {/* LOGO */}
+      <div className="hero-logo">
+        <Image
+          src={hero.logo}
+          alt="Museum Logo"
+          width={160}
+          height={160}
+          priority
+        />
+      </div>
+
       <div className="container-fluid p-0">
         <div className="row g-0 min-vh-100">
 
           {/* LEFT CONTENT */}
           <div className="col-lg-6 d-flex align-items-center hero-content">
             <div className="content-wrapper">
-              <span className="hero-top">WRIGHT'S FERRY MANSION</span>
+
+              <span className="hero-top text-light">
+                {hero.heroTop}
+              </span>
 
               <h1 className="hero-title">
-                DISCOVER <br />
-                <span>18TH CENTURY</span> <br />
-                RURAL LIFE <br />
-                IN PENN.
+                {hero.title}<br />
+                <span>{hero.highlight}</span><br />
+                {hero.subtitle}
               </h1>
 
               <p className="hero-desc">
-                A historic house museum, the 1738 Wright’s Ferry Mansion celebrates
-                important examples of pre-1750 fine art.
+                {hero.description}
               </p>
 
-              <a href="#" className="hero-btn">
-                LEARN MORE <span>→</span>
-              </a>
+              <div className="opening-hours-wrapper">
+                <div className="opening-hours-card">
+                  <p className="opening-label">Opening Hours</p>
+                  <h2 className="opening-time">{hero.openingTime}</h2>
+                  <p className="opening-days">{hero.openingDays}</p>
+                </div>
+              </div>
+
             </div>
           </div>
 
           {/* RIGHT IMAGE */}
-          <div className="col-lg-6 hero-image">
+          <div className="col-lg-6 hero-image zoom-wrapper">
             <Image
-              src="https://i.pinimg.com/1200x/e5/00/1d/e5001d68eb9e1eaeef779c8562ed95ed.jpg"
+              src={hero.heroImage}
               alt="Historic Interior"
               fill
               priority
               sizes="50vw"
-              className="hero-img"
+              className="hero-img zoom-img"
             />
           </div>
 
         </div>
       </div>
+
+      <ScrollZoomImage
+        targetClass=".hero-img"
+        triggerClass=".hero-banner"
+        fromScale={1}
+        toScale={1.25}
+      />
     </section>
   );
 }

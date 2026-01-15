@@ -1,40 +1,55 @@
+import door from "../api/data/doorSection.json";
+
 export default function DoorSection() {
   return (
-    <section className="door-section">
-      <div className="timeless-section">
-        <div className="manuscript-bg"></div>
+    <section className="door-section min-vh-100">
+      <div className="container-fluid px-0 h-100">
+        <div className="row g-0 h-100 align-items-stretch">
 
-        <div className="timeless-image left">
-          <img className="scroll-zoom"
-            src="https://cdn.prod.website-files.com/6570e8a05181277af39c19d5/65ca9242ce2193f241cfadb6_Mask%20group%20(1).jpg"
-            alt="Historic Interior"
-          />
-        </div>
+          {/* LEFT IMAGE */}
+          <div className="col-lg-3 d-flex justify-content-end align-items-center">
+            <div className="left-image-wrap">
+              <img
+                src={door.leftImage}
+                alt="Historic Interior"
+                className="img-fluid"
+              />
+            </div>
+          </div>
 
-        <div className="timeless-content">
-          <span className="eyebrow">THE MANSION</span>
+          {/* CENTER CONTENT */}
+          <div className="col-lg-4 d-flex align-items-center">
+            <div className="center-content">
 
-          <h2 className="timeless-title">
-            TIMELESS <br />
-            SUSQUEHANNA
-          </h2>
+              <span className="eyebrow">
+                {door.eyebrow}
+              </span>
 
-          <p>
-            Wright’s Ferry Mansion has been restored by the Louise Steinman von
-            Hess Foundation with great care to accurately represent the period
-            of 1700–1750.
-          </p>
+              <h2 className="timeless-title">
+                {door.title.split(" ").slice(0, 2).join(" ")} <br />
+                {door.title.split(" ").slice(2, 5).join(" ")} <br />
+                {door.title.split(" ").slice(5, 8).join(" ")} <br />
+                {door.title.split(" ").slice(8).join(" ")}
+              </h2>
 
-          <a href="#" className="timeless-btn">
-            ABOUT THE MANSION <span>→</span>
-          </a>
-        </div>
+              <p className="timeless-desc">
+                {door.description}
+              </p>
 
-        <div className="timeless-image right">
-          <img className="scroll-zoom"
-            src="https://cdn.prod.website-files.com/6570e8a05181277af39c19d5/65ca92551ed93146b1c8e913_Group%2017.jpg"
-            alt="Mansion Exterior"
-          />
+            </div>
+          </div>
+
+          {/* RIGHT RED PANEL + IMAGE */}
+          <div className="col-lg-5 red-panel d-flex align-items-center justify-content-center">
+            <div className="right-image-wrap">
+              <img
+                src={door.rightImage}
+                alt="Museum Entrance"
+                className="img-fluid"
+              />
+            </div>
+          </div>
+
         </div>
       </div>
     </section>

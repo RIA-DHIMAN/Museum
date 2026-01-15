@@ -1,46 +1,54 @@
+import collection from "../api/data/collectionSection.json";
+
 export default function CollectionSection() {
   return (
     <section className="collection-section">
       <div className="collection-container">
+
+        {/* LEFT CONTENT */}
         <div className="collection-left">
-          <span className="collection-eyebrow">PREVIEW THE COLLECTION OF</span>
+
+          <span className="collection-eyebrow">
+            {collection.eyebrow}
+          </span>
 
           <h1 className="collection-title">
-            <em>the</em> LOUISE <br />
-            STEINMAN <br />
-            VON HESS <br />
-            FOUNDATION
+            {collection.titleLines.map((line, i) => (
+              <span key={i}>
+                {line}
+                <br />
+              </span>
+            ))}
           </h1>
 
           <p className="collection-desc">
-            The well-researched collection represents American Colonial life from 1700 to 1750.
+            {collection.description}
           </p>
 
-          <a href="#" className="collection-btn">
-            PREVIEW COLLECTION <span>→</span>
+          <a href={collection.button.link} className="collection-btn">
+            {collection.button.label} <span>→</span>
           </a>
+
         </div>
 
+        {/* RIGHT LIST */}
         <div className="collection-right">
           <ul className="collection-list">
-            {[
-              "ALL ITEMS",
-              "FINE ART",
-              "CABINET WORK",
-              "SEATING",
-              "CERAMICS",
-              "GLASS",
-              "METALWORK",
-              "TEXTILES",
-              "PUBLISHED WORKS",
-              "EPHEMERA",
-            ].map((item, i) => (
-              <li key={i}>
-                <span>{String(i + 1).padStart(2, "0")}</span> {item}
+            {collection.items.map((item, i) => (
+              <li key={i} className="collection-item">
+                {item.sub && (
+                  <span className="collection-sub">
+                    {item.sub}
+                  </span>
+                )}
+                <span className="collection-main">
+                  {item.title}
+                </span>
               </li>
             ))}
           </ul>
         </div>
+
       </div>
     </section>
   );

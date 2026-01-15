@@ -2,6 +2,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 
 import { ReactNode } from "react";
+import Navbar from "./components/Navbar";
 
 export const metadata = {
   title: "Museum",
@@ -15,7 +16,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Navbar/>
+        {children}</body>
     </html>
   );
 }

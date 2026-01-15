@@ -1,27 +1,31 @@
+import visit from "../api/data/visitSection.json";
+
 export default function VisitSection() {
   return (
     <section className="visit-exact">
-
       <div className="visit-layout">
 
-        {/* LEFT IMAGE CARD */}
-        <div className="visit-image">
+        {/* LEFT IMAGE */}
+        <div className="visit-image d-flex">
           <img
-            src="https://cdn.prod.website-files.com/6570e8a05181277af39c19d5/6579f1b9ba0432f41d1b3f50_Group%20207.jpg"
-            alt="Visit Wright's Ferry Mansion"
+            src={visit.heroImage.src}
+            alt={visit.heroImage.alt}
           />
 
           <div className="visit-image-text">
-            <span>SCHEDULE YOUR VISIT</span>
+            <span>{visit.heroText.eyebrow}</span>
 
             <h2>
-              WANT TO VISIT<br />
-              WRIGHT’S FERRY<br />
-              MANSION?
+              {visit.heroText.titleLines.map((line, i) => (
+                <span key={i}>
+                  {line}
+                  <br />
+                </span>
+              ))}
             </h2>
 
-            <a href="#">
-              HERE’S HOW <i>→</i>
+            <a href={visit.heroText.link.href}>
+              {visit.heroText.link.label} <i>→</i>
             </a>
           </div>
         </div>
@@ -30,54 +34,59 @@ export default function VisitSection() {
         <div className="visit-panel">
 
           <div className="panel-block">
-            <label>ADDRESS</label>
-            <p className="panel-big text-end">
-              38 S 2nd St<br />
-              P.O. Box 68<br />
-              Columbia, PA 17512
+            <label>{visit.address.label}</label>
+            <p className="panel-big">
+              {visit.address.lines.map((line, i) => (
+                <span key={i}>
+                  {line}
+                  <br />
+                </span>
+              ))}
             </p>
           </div>
 
           <div className="panel-block">
-            <label>PHONE</label>
-            <p className="panel-big text-end">
-              +1 (717) 684–4325
+            <label>{visit.phone.label}</label>
+            <p className="panel-big">
+              {visit.phone.value}
             </p>
           </div>
 
           <div className="panel-block">
-            <label>TOURS</label>
+            <label>{visit.tours.label}</label>
             <p className="panel-link">
-              Schedule a Tour →
+              <a href={visit.tours.href}>
+                {visit.tours.linkText} →
+              </a>
             </p>
           </div>
 
           {/* FOOTER */}
           <div className="panel-footer">
             <div className="row">
-                <div className="col-md-6">
-                    <div className="footer-cols">
-              <ul>
-                <li>Home</li>
-                <li>About</li>
-                <li>History</li>
-                <li>Collection</li>
-                <li>Tour Policies</li>
-              </ul>
-              <ul>
-                <li>Virtual Tour</li>
-                <li>Plan a Visit</li>
-                <li>Book Shop</li>
-                <li>Contact Us</li>
-              </ul>
-            </div>
+
+              <div className="col-md-6">
+                <div className="footer-cols">
+                  <ul>
+                    {visit.footer.navLeft.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+
+                  <ul>
+                    {visit.footer.navRight.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
-                <div className="col-md-6">
-                    <div className="panel-copy">
-              Copyright 2024 Louise Steinman von Hess Foundation.<br />
-              All rights reserved. Website by <u>Bom Bom</u>
-            </div>
+              </div>
+
+              <div className="col-md-6">
+                <div className="panel-copy">
+                  {visit.footer.copyright}
                 </div>
+              </div>
+
             </div>
           </div>
 

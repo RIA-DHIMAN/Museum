@@ -1,3 +1,5 @@
+import video from "../api/data/videoSection.json";
+
 export default function VideoSection() {
   return (
     <section className="video-hero">
@@ -8,18 +10,18 @@ export default function VideoSection() {
       {/* VIDEO */}
       <video
         className="hero-video"
-        src="/video/museum.mp4"   // ✅ correct path
-        autoPlay
-        muted
-        loop
-        playsInline
+        src={video.video.src}
+        autoPlay={video.video.autoPlay}
+        muted={video.video.muted}
+        loop={video.video.loop}
+        playsInline={video.video.playsInline}
       />
 
       {/* FLOATING THUMBNAIL */}
       <div className="video-thumbnail">
         <img
-          src="https://cdn.prod.website-files.com/6570e8a05181277af39c19d5/65ca92a1e2fb4c0a795853ea_Group%2068.jpg"
-          alt="Interior preview"
+          src={video.thumbnail.src}
+          alt={video.thumbnail.alt}
         />
       </div>
 

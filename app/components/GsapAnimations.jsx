@@ -1,32 +1,39 @@
 "use client";
 
 import { useEffect } from "react";
-import gsap from "gsap/dist/gsap";
-import ScrollTrigger from "gsap/dist/ScrollTrigger";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 
 export default function GsapAnimations() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    /* ================= HORIZONTAL SCROLL ONLY ================= */
-    const track = document.querySelector(".horizontal-track");
+    // ⛔ Mobile = NO horizontal scroll
+    if (window.innerWidth <= 767) return;
 
-    if (track) {
-      gsap.to(track, {
-        x: () => -(track.scrollWidth - window.innerWidth),
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".horizontal-section",
-          start: "top top",
-          end: () => "+=" + track.scrollWidth,
-          scrub: true,
-          pin: true,
-        },
-      });
-    }
+    const track = document.querySelector(".horizontal-track");
+    if (!track) return;
+
+    const scrollLength = track.scrollWidth - window.innerWidth;
+
+    gsap.to(track, {
+      x: -scrollLength,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".horizontal-section",
+        start: "top top",
+        end: `+=${scrollLength}`,
+        scrub: true,
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    ScrollTrigger.refresh();
 
     return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill());
+      ScrollTrigger.getAll().forEach(t => t.kill());
     };
   }, []);
 
